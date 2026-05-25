@@ -1,0 +1,266 @@
+/* ========== 基础重置 ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overscroll-behavior: none;
+}
+
+/* ========== 页面切换 ========== */
+.page {
+  display: none;
+  min-height: 100vh;
+  animation: fadeIn 0.25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== 页面头部渐变 ========== */
+.home-header {
+  background: linear-gradient(135deg, #22d3aa 0%, #a78bfa 100%);
+  border-radius: 0 0 24px 24px;
+}
+
+.checkin-header {
+  background: linear-gradient(135deg, #22d3aa 0%, #14b892 100%);
+  border-radius: 0 0 24px 24px;
+}
+
+.stats-header {
+  background: linear-gradient(135deg, #a78bfa 0%, #22d3aa 100%);
+  border-radius: 0 0 24px 24px;
+}
+
+.profile-header {
+  background: linear-gradient(135deg, #22d3aa 0%, #a78bfa 80%);
+  border-radius: 0 0 32px 32px;
+}
+
+/* ========== 底部 Tab 栏 ========== */
+.tab-btn {
+  color: #9ca3af;
+  transition: color 0.2s ease, transform 0.15s ease;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  color: #22d3aa;
+}
+
+.tab-btn.active .tab-icon {
+  stroke-width: 2.5;
+}
+
+.tab-btn:active {
+  transform: scale(0.92);
+}
+
+.tab-bar {
+  border-top: 1px solid #f3f4f6;
+}
+
+/* ========== 习惯打卡按钮 ========== */
+.habit-check-btn {
+  cursor: pointer;
+  background: transparent;
+}
+
+.habit-check-btn.checked {
+  background: #22d3aa;
+  border-color: #22d3aa;
+  color: #fff;
+  animation: checkPop 0.3s ease;
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ========== 心情选择 ========== */
+.mood-btn {
+  cursor: pointer;
+  background: #f9fafb;
+  border-color: #e5e7eb;
+}
+
+.mood-btn.selected {
+  border-color: #22d3aa;
+  background: #ecfdf8;
+  box-shadow: 0 0 0 3px rgba(34, 211, 170, 0.15);
+}
+
+/* ========== Toast 提示 ========== */
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast {
+  transform: translateX(-50%) translateY(-8px);
+}
+
+/* ========== 打卡历史卡片 ========== */
+.history-item {
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== 本周柱状图 ========== */
+.chart-bar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 28px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #22d3aa, #a78bfa);
+  transition: height 0.5s ease;
+  min-height: 4px;
+}
+
+.chart-bar.empty {
+  background: #f3f4f6;
+}
+
+.chart-bar.today {
+  box-shadow: 0 2px 8px rgba(34, 211, 170, 0.4);
+}
+
+/* ========== 日历网格 ========== */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-header {
+  text-align: center;
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 500;
+  padding-bottom: 4px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  border-radius: 8px;
+  color: #6b7280;
+  background: #f9fafb;
+}
+
+.calendar-day.other-month {
+  color: #d1d5db;
+  background: transparent;
+}
+
+.calendar-day.checked {
+  background: #22d3aa;
+  color: #fff;
+  font-weight: 600;
+}
+
+.calendar-day.today {
+  box-shadow: inset 0 0 0 2px #a78bfa;
+}
+
+/* ========== 成就徽章 ========== */
+.achievement-item.unlocked {
+  opacity: 1;
+}
+
+.achievement-item.unlocked > div {
+  animation: badgeGlow 1.5s ease infinite alternate;
+}
+
+@keyframes badgeGlow {
+  from { box-shadow: 0 0 0 0 rgba(34, 211, 170, 0.3); }
+  to { box-shadow: 0 0 12px 2px rgba(34, 211, 170, 0.2); }
+}
+
+/* ========== 提交按钮加载态 ========== */
+#checkin-submit.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ========== 滚动区域 ========== */
+.app-shell {
+  position: relative;
+  overflow-x: hidden;
+}
+
+main {
+  padding-bottom: 8px;
+}
+
+/* ========== 安全区域适配 ========== */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .tab-bar {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 8px);
+  }
+}
+
+/* ========== 表单聚焦 ========== */
+input:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* ========== 快捷入口 ========== */
+.quick-entry {
+  cursor: pointer;
+  border: none;
+}
+
+/* ========== 个人中心菜单 ========== */
+.profile-menu-item {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
